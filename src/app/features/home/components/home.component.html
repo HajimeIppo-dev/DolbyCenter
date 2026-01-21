@@ -1,0 +1,36 @@
+
+<!-- Container -->
+<div class="tw-relative tw-min-h-screen tw-flex tw-flex-col tw-items-center tw-justify-center tw-text-center tw-px-4 tw-overflow-hidden">
+  <!-- Background Img starts-->
+  <div class="tw-absolute tw-inset-0 -tw-z-10">
+    <img 
+      src="HomeCinema.jpg" 
+      alt="Cinema Background" 
+      class="tw-w-full tw-h-full tw-object-cover tw-opacity-40 tw-animate-ken-burns"
+    >
+    <div class="tw-absolute tw-inset-0 tw-bg-gradient-to-b tw-from-dolby/80 tw-via-dolby/60 tw-to-dolby"></div>
+  </div>
+  <!-- Background Img ends -->
+
+  <!-- Haupttext starts -->
+  <div class="tw-relative tw-z-10"> 
+    <h1 class="tw-text-6xl md:tw-text-8xl tw-font-bold tw-tracking-tighter tw-text-white">
+      DOLBY <span class="tw-text-neonBlue tw-drop-shadow-[0_0_25px_rgba(0,136,255,0.7)]">BOOKING</span> CENTER
+    </h1>
+    <p class="tw-text-gray-400 tw-text-xl tw-mt-4 tw-tracking-widest tw-uppercase">
+      {{homeConst.subtitle}}
+    </p>
+  </div>
+  <!-- Haupttext ends  -->
+
+  <!-- Log In Button -->
+  <div class="tw-mt-12 tw-z-10">
+      <span 
+        class="tw-inline-flex tw-items-center tw-justify-center tw-px-12 tw-h-16 tw-text-xl tw-font-bold tw-uppercase tw-tracking-widest tw-text-white tw-bg-transparent tw-border-2 tw-border-neonBlue tw-rounded-full hover:tw-bg-neonBlue hover:tw-shadow-[0_0_30px_rgba(0,136,255,0.5)] tw-transition-all tw-duration-500 tw-no-underline"
+        (click)="routeToLogin()">
+         {{homeConst.loginButton}}
+    </span>
+  </div>
+  <!-- Log In Button ends -->
+  
+</div>

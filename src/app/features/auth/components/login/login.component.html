@@ -1,0 +1,92 @@
+<div class="tw-min-h-screen tw-flex tw-items-center tw-justify-center tw-p-4 tw-relative tw-overflow-hidden">
+  <!-- Background Img starts -->
+  <div class="tw-absolute tw-inset-0 -tw-z-10">
+      <img src="HomeCinema.jpg" 
+      alt="Cinema Background"  class="tw-w-full tw-h-full tw-object-cover tw-opacity-30 tw-blur-sm">
+      <div class="tw-absolute tw-inset-0 tw-bg-gradient-to-br tw-from-dolby/90 tw-via-dolby/80 tw-to-neonBlue/20"></div>
+  </div>
+  <!-- Background Img ends -->
+
+  <!-- Login Card starts -->
+  <div class="tw-w-full tw-max-w-5xl tw-grid md:tw-grid-cols-2 tw-bg-black/40 tw-backdrop-blur-xl tw-rounded-3xl tw-shadow-[0_0_50px_rgba(0,0,0,0.5)] tw-border tw-border-white/10 tw-overflow-hidden tw-animate-fade-in-up">
+   
+
+    <!-- Login Form starts -->
+    <div class="tw-p-8 md:tw-p-12 tw-flex tw-flex-col tw-justify-center">
+      <div class="tw-text-center tw-mb-10">
+        <h3 class="tw-text-2xl tw-font-bold tw-text-white tw-tracking-widest tw-uppercase">Member Login</h3>
+        <p class="tw-text-gray-400 tw-text-sm tw-mt-2">Enter your credentials to continue</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="tw-space-y-5">
+        <!-- Email Field -->
+        <div>
+          <label for="email" class="tw-block tw-text-gray-400 tw-text-sm tw-font-medium tw-mb-2 tw-ml-1">Email Address</label>
+          <div class="tw-relative">
+            <div class="tw-absolute tw-inset-y-0 tw-left-0 tw-pl-4 tw-flex tw-items-center tw-pointer-events-none">
+              <svg xmlns="http://www.w3.org/2000/svg" class="tw-h-5 tw-w-5 tw-text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+              </svg>
+            </div>
+            <input 
+              type="email" 
+              id="email" 
+              formControlName="email"
+              class="tw-w-full tw-pl-11 tw-pr-4 tw-py-3.5 tw-bg-white/5 tw-border tw-border-white/10 tw-rounded-xl tw-text-white tw-placeholder-gray-600 focus:tw-outline-none focus:tw-border-neonBlue/50 focus:tw-ring-1 focus:tw-ring-neonBlue/50 focus:tw-bg-white/10 tw-transition-all"
+              placeholder="name@example.com"
+            >
+          </div>
+          <div *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid" class="tw-text-danger tw-text-xs tw-mt-1 tw-ml-1">
+            Please enter a valid email.
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div>
+          <label for="password" class="tw-block tw-text-gray-400 tw-text-sm tw-font-medium tw-mb-2 tw-ml-1">Password</label>
+          <div class="tw-relative">
+            <div class="tw-absolute tw-inset-y-0 tw-left-0 tw-pl-4 tw-flex tw-items-center tw-pointer-events-none">
+              <svg xmlns="http://www.w3.org/2000/svg" class="tw-h-5 tw-w-5 tw-text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <input 
+              type="password" 
+              id="password" 
+              formControlName="password"
+              class="tw-w-full tw-pl-11 tw-pr-4 tw-py-3.5 tw-bg-white/5 tw-border tw-border-white/10 tw-rounded-xl tw-text-white tw-placeholder-gray-600 focus:tw-outline-none focus:tw-border-neonBlue/50 focus:tw-ring-1 focus:tw-ring-neonBlue/50 focus:tw-bg-white/10 tw-transition-all"
+              placeholder="••••••••"
+            >
+          </div>
+          <div *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid" class="tw-text-danger tw-text-xs tw-mt-1 tw-ml-1">
+            Min. 6 characters required.
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="tw-flex tw-justify-between tw-items-center tw-text-sm tw-pt-1">
+          <label class="tw-flex tw-items-center tw-gap-2 tw-cursor-pointer group">
+            <input type="checkbox" class="tw-appearance-none tw-w-4 tw-h-4 tw-border tw-border-gray-600 tw-rounded-sm checked:tw-bg-neonBlue checked:tw-border-neonBlue tw-transition-colors">
+            <span class="tw-text-gray-400 group-hover:tw-text-white tw-transition-colors">Remember me</span>
+          </label>
+          <a href="#" class="tw-text-gray-400 hover:tw-text-neonBlue tw-transition-colors">Forgot Password?</a>
+        </div>
+
+        <!-- Submit Button -->
+        <button 
+          type="submit" 
+          [disabled]="loginForm.invalid"
+          class="tw-w-full tw-mt-8 tw-bg-gradient-to-r tw-from-neonBlue tw-to-blue-600 tw-text-white tw-font-bold tw-py-4 tw-rounded-xl hover:tw-shadow-[0_0_20px_rgba(0,136,255,0.4)] tw-transform hover:-tw-translate-y-0.5 tw-transition-all disabled:tw-opacity-50 disabled:tw-cursor-not-allowed disabled:hover:tw-transform-none disabled:hover:tw-shadow-none tw-uppercase tw-tracking-wider"
+        >
+          Sign In
+        </button>
+      </form>
+
+      <div class="tw-mt-8 tw-text-center">
+        <p class="tw-text-gray-500 tw-text-sm">
+          New to Dolby Cinema? <a href="#" class="tw-text-white tw-font-semibold hover:tw-text-neonBlue tw-transition-colors">Create an Account</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

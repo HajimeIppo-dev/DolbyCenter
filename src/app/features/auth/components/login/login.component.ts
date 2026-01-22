@@ -2,6 +2,9 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../../core/auth/auth.service';
+import { loginNaming } from '../../constants/login.constants';
+import { LoginModel } from '../../models/login.model';
+import {email, form, FormField, required, submit} from '@angular/forms/signals';
 
 @Component({
   selector: 'app-login',
@@ -11,26 +14,28 @@ import { AuthService } from '../../../../core/auth/auth.service';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
-  private fb = inject(FormBuilder);
-  private authService = inject(AuthService);
+  //constants
+  loginConst = loginNaming
 
+  //forms
+  loginModel = signal<LoginModel>({
+    email : '',
+    password : ''
+  })
+  
+  loginForm = form(this.loginModel, (schemaPath) => {
+    required(schemaPath.email, {message: 'Email is required'});
+    email(schemaPath.email, {message: 'Enter a valid email address'});
+    required(schemaPath.password, {message: 'Password is required'});
+  });
   showPassword = signal(false);
 
-  loginForm = this.fb.group({
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, Validators.minLength(6)]]
-  });
-
+  
   togglePassword(): void {
     this.showPassword.update(val => !val);
   }
 
   onSubmit(): void {
-    if (this.loginForm.valid) {
-      const email = this.loginForm.value.email!;
-      this.authService.login(email);
-    } else {
-      this.loginForm.markAllAsTouched();
-    }
+   
   }
 }

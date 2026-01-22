@@ -65,12 +65,29 @@ const config: Config = {
       },
       animation: {
         'fade-out': 'fadeOut 3000ms ease-in forwards',
+        'float': 'float 6s ease-in-out infinite',
+        'float-delayed': 'float 6s ease-in-out 3s infinite',
+        'shimmer': 'shimmer 2.5s linear infinite',
+        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'glow': 'glow 2s ease-in-out infinite alternate',
       },
       keyframes: {
         fadeOut: {
           '0%': { opacity: '1' },
           '100%': { opacity: '0' },
         },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-20px)' },
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
+        },
+        glow: {
+          'from': { boxShadow: '0 0 10px #0088ff, 0 0 20px #0088ff' },
+          'to': { boxShadow: '0 0 20px #0088ff, 0 0 30px #0088ff' },
+        }
       },
       fontSize: {
         'xxs': '0.625rem', // 10px
